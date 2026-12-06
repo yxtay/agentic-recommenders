@@ -37,7 +37,7 @@ def download_data(
         pathlib.Path: Path to the downloaded archive file.
 
     Raises:
-        httpx.HTTPError: If the HTTP request fails while downloading.
+        httpx2.HTTPError: If the HTTP request fails while downloading.
     """
     import httpx2
 
@@ -144,15 +144,15 @@ def load_items(src_dir: str = settings.data_dir) -> pl.LazyFrame:
 
     Read the ``movies.dat`` file from ``src_dir`` and return a
     :class:`polars.LazyFrame` where movie metadata is transformed into an
-    ``item_text`` JSON string containing the title and genres.
+    ``text`` JSON string containing the title and genres.
 
     Args:
         src_dir: Root directory containing the unzipped MovieLens data
             (expects a ``ml-1m`` subdirectory).
 
     Returns:
-        pl.LazyFrame: LazyFrame of items with columns ``item_id`` and
-        ``item_text``.
+        pl.LazyFrame: LazyFrame of items with columns ``id``, ``title``,
+        ``genres`` and ``text``.
     """
     items_dat = pathlib.Path(src_dir, "ml-1m", "movies.dat")
     dtype = {"movie_id": "str", "title": "str", "genres": "str"}
@@ -169,7 +169,7 @@ def load_items(src_dir: str = settings.data_dir) -> pl.LazyFrame:
 def load_users(src_dir: str = settings.data_dir) -> pl.LazyFrame:
     """Read raw MovieLens user records and return a Polars LazyFrame.
 
-    Read ``users.dat`` and construct a JSON ``user_text`` field containing
+    Read ``users.dat`` and construct a JSON ``text`` field containing
     demographic information suitable for text-based models.
 
     Args:
@@ -177,8 +177,8 @@ def load_users(src_dir: str = settings.data_dir) -> pl.LazyFrame:
             (expects a ``ml-1m`` subdirectory).
 
     Returns:
-        pl.LazyFrame: LazyFrame of users containing ``user_id`` and
-        ``user_text`` columns.
+        pl.LazyFrame: LazyFrame of users containing ``id``, ``gender``,
+        ``age``, ``occupation``, ``zipcode`` and ``text`` columns.
     """
     users_dat = pathlib.Path(src_dir, "ml-1m", "users.dat")
     dtype = {
